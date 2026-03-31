@@ -1,0 +1,1 @@
+alert("Bem Vindo ao Netflixi! Clique no perfil para acessar o catálogo de filmes e séries disponíveis. Aproveite a experiência de streaming personalizada e descubra novos conteúdos para assistir. Divirta-se navegando pelo nosso catálogo e encontre suas próximas maratonas de entretenimento!");

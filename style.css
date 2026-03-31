@@ -1,0 +1,145 @@
+/* Netflix-inspired style */
+:root {
+  /* Definição de variáveis de cor para reutilização e consistência em todo o site */
+  --body-bg: radial-gradient(circle at 30% 20%, #2f2f2f 0%, #090909 50%),
+    linear-gradient(180deg, #111 0%, #0a0a0a 80%);
+  --main-bg: linear-gradient(180deg, rgba(25, 25, 25, 0.95), rgba(15, 15, 15, 0.95));
+  --panel: #181818; /* cor de fundo para cards */
+  --panel-dark: #141414; /* variação mais escura */
+  --text: #ca0ad1ea; /* cor do texto principal */
+  --subtext: #dcbbddce; /* cor de texto secundário */
+  --accent: #eb07f398; /* cor de destaque (hover, interação) */
+}
+
+.light-theme {
+  --body-bg: radial-gradient(circle at 30% 20%, #ffffff 0%, #e2e2e2 50%),
+    linear-gradient(180deg, #f4f4f4 0%, #e6e6e6 80%);
+  --main-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(245, 245, 245, 0.92));
+  --panel: #f8f8f8;
+  --panel-dark: #ececec;
+  --text: #1b1b1b;
+  --subtext: #575757;
+  --accent: #ff5f7a;
+}
+
+* {
+  /* Inclui a borda dentro da largura/altura do elemento para facilitar layout responsivo */
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; /* remove margem padrão do navegador */
+  min-height: 100vh; /* garante altura mínima em tela cheia */
+  background: var(--body-bg); /* usa o tema atual */
+  color: var(--text); /* usa texto principal definido */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* tipografia legível */
+  display: flex; /* usa flexbox para centralizar main */
+  align-items: center; /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  padding: 2rem; /* espaçamento interno da tela */
+}
+
+main {
+  width: min(700px, 100%); /* largura máxima com 100% em telas menores */
+  background: var(--main-bg);
+  border: 1px solid #333; /* borda leve ao redor do painel */
+  border-radius: 14px; /* cantos arredondados */
+  padding: 1.5rem; /* espaçamento interno */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); /* sombra profunda estilo card */
+}
+
+#perfil-title {
+  margin: 0 0 1.2rem; /* margem inferior para distanciamento da lista */
+  color: var(--text); /* herda o texto principal */
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem); /* tamanho responsivo com limite min/max */
+  text-align: center; /* centraliza título */
+  letter-spacing: 0.03em; /* aumenta espaçamento entre caracteres */
+}
+
+.profile-list {
+  list-style: none; /* remove bullets da lista */
+  margin: 0; /* remove margens padrão */
+  padding: 0; /* remove preenchimento padrão */
+  display: grid; /* layout de grade responsiva */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* colunas flexíveis */
+  gap: 1rem; /* espaço entre cards */
+}
+
+.profile {
+  background: var(--panel); /* cor de fundo do card */
+  border: 1px solid #2b2b2b; /* borda escura suave */
+  border-radius: 14px; /* cantos arredondados no card */
+  overflow: hidden; /* evita que conteúdo extrapole bordas */
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; /* transição suave no hover */
+  cursor: pointer; /* indica clique */
+}
+
+.profile:hover {
+  transform: translateY(-6px) scale(1.015); /* eleva e amplia levemente no hover */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); /* luz de profundidade no hover */
+  border-color: var(--accent); /* borda de destaque no hover */
+}
+
+.profile figure {
+  margin: 0; /* remove margem padrão do figure */
+  text-align: center; /* centraliza conteúdo de texto do figure */
+  padding: 1rem; /* espaçamento interno do figure */
+}
+
+.profile img {
+  width: 100%; /* imagem ocupa toda largura do container */
+  height: auto; /* mantém proporção original */
+  display: block; /* remove espaçamento base-line */
+  border-radius: 10px; /* cantos suaves na imagem */
+  aspect-ratio: 1 / 1; /* força proporção quadrada */
+  object-fit: cover; /* corta e ajusta imagem de forma elegante */
+}
+
+.profile figcaption {
+  margin-top: 0.6rem; /* espaço acima do texto */
+  font-size: 0.95rem; /* tamanho de fonte adequado para legenda */
+  color: var(--subtext); /* cor de texto secundário */
+  letter-spacing: 0.02em; /* leve espaçamento entre letras */
+}
+
+.theme-switcher {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+#theme-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#theme-toggle:hover {
+  border-color: var(--accent);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.light-theme #theme-toggle {
+  border-color: rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 1rem; /* reduz padding em telas pequenas */
+  }
+
+  main {
+    padding: 1rem; /* reduz padding do main em mobile */
+  }
+
+  #perfil-title {
+    font-size: 1.6rem; /* tamanho de título mais ajustado em mobile */
+  }
+}

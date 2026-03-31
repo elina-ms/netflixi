@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetFlixi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div class="theme-switcher">
+            <button id="theme-toggle" type="button">🌙 Modo Escuro</button>
+        </div>
+        <section aria-labelledby="perfil-title">
+            <h1 id="perfil-title">Quem está assistindo?</h1>
+            <ul class="container profile-list">
+                <li class="profile" data-name="Elina" data-image="assets/perfil1.png">
+                    <figure>
+                        <img src="assets/perfil1.png" alt="Ilustração em estilo gamer de uma mulher sorridente com cabelos roxos e fones de ouvido usando um moletom com a escrita STREAMER ">
+                        <figcaption>Elina</figcaption>
+                    </figure>
+                </li>
+                <li class="profile" data-name="Luiz" data-image="assets/perfil2.png">
+                    <figure>
+                        <img src="assets/perfil2.png" alt="Ilustração em estilo gamer de um homem sorridente com cabelos escuros e fones de ouvido usando um moletom com o logotipo de uma fênix e a escrita GAMING LORD">
+                        <figcaption>Luiz</figcaption>
+                    </figure>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script>
+      const themeToggle = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+
+      const getCurrentTheme = () => {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          return stored;
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      };
+
+      const applyTheme = (theme) => {
+        const isLight = theme === 'light';
+        document.body.classList.toggle('light-theme', isLight);
+        themeToggle.textContent = isLight ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+        themeToggle.setAttribute('aria-label', isLight ? 'Ativar modo escuro' : 'Ativar modo claro');
+        localStorage.setItem('theme', theme);
+      };
+
+      let currentTheme = getCurrentTheme();
+      applyTheme(currentTheme);
+
+      themeToggle.addEventListener('click', () => {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(currentTheme);
+      });
+
+      const profiles = document.querySelectorAll('.profile');
+      profiles.forEach((item) => {
+        item.addEventListener('click', () => {
+          const name = item.getAttribute('data-name');
+          const image = item.getAttribute('data-image');
+
+          if (name && image) {
+            localStorage.setItem('perfilAtivoNome', name);
+            localStorage.setItem('perfilAtivoImagem', image);
+          }
+
+          window.location.href = 'catalogo/catalogo.html';
+        });
+      });
+    </script>
+    <script src="index.js/index.js"></script>
+</body>
+</html>
